@@ -265,7 +265,7 @@ uv run ruff check . && uv run ruff format --check .
 
 78 tests. They need no key and no download: the model and the embedder in them are fakes that live in `tests/`.
 
-**What has been checked.** `ask` and the script above were run with `google_genai` (`gemini-3.5-flash-lite`) and the local `bge` model, on Linux. OpenAI and the other providers were not called. macOS and Windows were not tried.
+**What has been checked.** `ask` and the script above were run with `google_genai` (`gemini-3.5-flash-lite`) and the local `bge` model, on Linux. On 2026-12-30 `ask` was also run with `openai` with `gpt-6-luna`, twice with three passages (`needs_grounding_review`) and twice with `--context-k 1` (`ranked_out`). The other providers were not called. macOS and Windows were not tried.
 
 ## Project layout
 
