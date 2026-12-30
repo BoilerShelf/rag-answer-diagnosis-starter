@@ -1,0 +1,14 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+# Your own traces can hold private text.
+*.jsonl
+!examples/traces.jsonl
+.DS_Store
+dist/

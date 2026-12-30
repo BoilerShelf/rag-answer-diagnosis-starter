@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-answer-diagnosis-starter"
+version = "0.1.0"
+description = "Find out why a RAG answer went wrong: record what was retrieved, shown and cited, then sort the failure into a type with a reason."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+# Enough for `report` and for TraceRecorder in your own app.
+dependencies = [
+    "langchain-core",
+    "pydantic",
+]
+
+[project.optional-dependencies]
+# What `ask` needs on top: a local embedding model, a chat model, and numpy for the store.
+demo = ["fastembed", "numpy", "langchain", "langchain-openai", "pydantic-settings"]
+anthropic = ["langchain-anthropic"]
+google = ["langchain-google-genai"]
+groq = ["langchain-groq"]
+llamaindex = ["llama-index-core", "llama-index-llms-openai"]
+
+[project.scripts]
+rag-diagnose = "rag_diagnose.__main__:main"
+
+[dependency-groups]
+# The demo packages and LangGraph are here so that the tests can import them.
+dev = [
+    "pytest",
+    "ruff",
+    "langchain",
+    "langchain-openai",
+    "pydantic-settings",
+    "langgraph",
+    "numpy",
+]
+
+[tool.setuptools]
+packages = ["rag_diagnose", "rag_diagnose.providers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
