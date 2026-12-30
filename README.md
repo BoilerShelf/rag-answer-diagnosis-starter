@@ -6,6 +6,8 @@ Debug a wrong RAG answer in Python. Was it the search, the ranking or the model?
 
 Diagnosing a recorded answer needs no API key. Only the live demo does.
 
+Need the full application? See [RAG starter kits](https://www.boilershelf.com/store/rag-starter-kits?utm_source=github&utm_medium=readme&utm_campaign=rag-answer-diagnosis-starter).
+
 ## Example: RAG failure report
 
 From `python -m rag_diagnose report examples/traces.jsonl`, shortened to the table, one card and the last line:
@@ -60,6 +62,8 @@ python -m rag_diagnose report examples/traces.jsonl
 Use a virtual environment if your system asks for one.
 
 ## Try it live
+
+On an Intel Mac, `uv sync --extra demo` fails, because the locked `onnxruntime` that the embedding model needs has no build for it. `report` is not affected.
 
 `ask` runs a small LangChain RAG over the passages of an invented shop ([`rag_diagnose/shop.py`](rag_diagnose/shop.py)), records a trace and diagnoses the answer.
 
@@ -285,6 +289,16 @@ No testing of a whole question set, no score, no model that judges answers, no a
 ## Taking it further
 
 To use this for real you would add: recording a trace for every answer, a place to keep them, a question set from your own documents, and a report your client can read.
+
+## Free kit or full kit
+
+| | This free kit | [RAG starter kits](https://www.boilershelf.com/store/rag-starter-kits?utm_source=github&utm_medium=readme&utm_campaign=rag-answer-diagnosis-starter) |
+|---|---|---|
+| What it is | A command line tool that explains one failed answer | Complete applications for retrieval-augmented generation, delivered as source code you host |
+| Your documents | Your own trace, or sample passages in the demo | Document ingestion |
+| Interface | API only | A chat interface that answers from your own documents |
+
+The full kit column comes from the category page. Each kit differs.
 
 ## FAQ
 
